@@ -1,0 +1,7 @@
+# .gitignore
+
+# Backup files
+*.swp
+*.swo
+*.swn
+*.txt

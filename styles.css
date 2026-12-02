@@ -1,7 +1,7 @@
 
-/* =========================
-   DEFAULT DESIGN
-========================= */
+/* ==================================
+   GLOBAL SETTINGS
+================================== */
 
 * {
     margin: 0;
@@ -11,58 +11,148 @@
 
 body {
     --bg: #f1f5f9;
-    --surface: #ffffff;
+    --surface: rgba(255,255,255,0.82);
     --text: #334155;
     --heading: #0f172a;
     --accent: #2563eb;
-    --border: #e2e8f0;
-    --radius: 12px;
-    --shadow: 0 8px 25px rgba(0,0,0,.07);
+    --border: rgba(255,255,255,0.4);
+    --radius: 15px;
+    --shadow: 0 8px 30px rgba(0,0,0,0.12);
 
     font-family: Arial, sans-serif;
-    background: var(--bg);
     color: var(--text);
     line-height: 1.7;
-    padding: 30px 20px;
-    transition: background .4s, color .4s;
+
+    min-height: 100vh;
+
+    transition:
+        background .4s,
+        color .4s;
 }
 
-/* HEADER */
+/* ==================================
+   COLORFLOW BACKGROUND
+================================== */
+
+.colorflow-background {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.colorflow-background iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    pointer-events: none;
+}
+
+/* Background overlay */
+
+.background-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+
+    background: rgba(15,23,42,0.12);
+
+    pointer-events: none;
+}
+
+/* ==================================
+   WEBSITE CONTAINER
+================================== */
+
+.website {
+    width: 100%;
+    min-height: 100vh;
+    padding: 35px 20px;
+}
+
+/* ==================================
+   HEADER
+================================== */
 
 .header {
-    max-width: 950px;
+    max-width: 1000px;
     margin: auto;
+
+    padding: 25px 30px;
+
     background: var(--surface);
-    color: var(--heading);
-    padding: 30px;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid var(--border);
     border-radius: var(--radius);
+
     box-shadow: var(--shadow);
+
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     gap: 20px;
     flex-wrap: wrap;
+
+    transition: .4s;
+}
+
+/* Profile */
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.avatar {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--accent);
+    color: white;
+
+    font-size: 22px;
+    font-weight: bold;
 }
 
 .header h1 {
-    font-size: 32px;
-    color: var(--accent);
+    color: var(--heading);
+    font-size: 30px;
 }
 
 .header p {
     color: var(--text);
 }
 
-/* THEME BUTTON */
+/* ==================================
+   THEME BUTTON
+================================== */
 
 button {
     background: var(--accent);
     color: white;
+
     border: none;
-    padding: 13px 22px;
     border-radius: 8px;
-    cursor: pointer;
+
+    padding: 14px 23px;
+
+    font-size: 14px;
     font-weight: bold;
+
+    cursor: pointer;
+
     transition: .3s;
 }
 
@@ -71,32 +161,50 @@ button:hover {
     filter: brightness(1.15);
 }
 
-/* THEME INFORMATION */
+/* ==================================
+   THEME INFORMATION
+================================== */
 
 .theme-info {
-    max-width: 950px;
-    margin: 15px auto;
+    max-width: 1000px;
+    margin: 18px auto;
+
     display: flex;
     justify-content: space-between;
-    color: var(--text);
-    font-size: 13px;
+
+    color: white;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    text-shadow: 0 2px 5px rgba(0,0,0,.5);
 }
 
-/* MAIN CONTENT */
+/* ==================================
+   MAIN CONTENT
+================================== */
 
 main {
-    max-width: 950px;
+    max-width: 1000px;
     margin: auto;
 }
 
 section {
     background: var(--surface);
-    padding: 25px;
-    margin-bottom: 20px;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    padding: 28px;
+    margin-bottom: 22px;
+
     border: 1px solid var(--border);
     border-left: 5px solid var(--accent);
+
     border-radius: var(--radius);
+
     box-shadow: var(--shadow);
+
     transition: .4s;
 }
 
@@ -106,9 +214,18 @@ section:hover {
 
 section h2 {
     color: var(--heading);
-    border-bottom: 2px solid var(--border);
-    padding-bottom: 10px;
+
+    font-size: 23px;
+
     margin-bottom: 15px;
+    padding-bottom: 10px;
+
+    border-bottom: 2px solid var(--border);
+}
+
+section p,
+section li {
+    color: var(--text);
 }
 
 ul {
@@ -116,127 +233,176 @@ ul {
 }
 
 li {
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
 
+/* ==================================
+   SKILLS
+================================== */
+
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.skills-container span {
+    background: var(--accent);
+    color: white;
+
+    padding: 8px 16px;
+
+    border-radius: 25px;
+
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* ==================================
+   CONTACT
+================================== */
+
+#contact a {
+    color: var(--accent);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+#contact a:hover {
+    text-decoration: underline;
+}
+
+/* ==================================
+   FOOTER
+================================== */
+
 footer {
-    max-width: 950px;
-    margin: 20px auto;
+    max-width: 1000px;
+    margin: 22px auto 0;
+
     text-align: center;
-    padding: 25px;
+
+    padding: 22px;
+
     background: var(--surface);
-    color: var(--text);
+
+    backdrop-filter: blur(18px);
+
+    border: 1px solid var(--border);
     border-radius: var(--radius);
+
     box-shadow: var(--shadow);
 }
 
-/* =========================
+/* ==================================
    1. MINIMALIST
-========================= */
+================================== */
 
 body[data-theme="minimalist"] {
-    --bg: #ffffff;
-    --surface: #ffffff;
+    --surface: rgba(255,255,255,.88);
     --text: #555;
     --heading: #111;
     --accent: #111;
-    --border: #eeeeee;
+    --border: transparent;
     --radius: 0px;
     --shadow: none;
+
     font-family: Georgia, serif;
 }
 
 body[data-theme="minimalist"] section {
     border: none;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid #ddd;
+    backdrop-filter: none;
 }
 
-body[data-theme="minimalist"] .header {
+body[data-theme="minimalist"] .header,
+body[data-theme="minimalist"] footer {
     box-shadow: none;
+    border: none;
+    backdrop-filter: none;
 }
 
-/* =========================
+/* ==================================
    2. DARK MODERN
-========================= */
+================================== */
 
 body[data-theme="dark"] {
-    --bg: #0f172a;
-    --surface: #1e293b;
+    --surface: rgba(15,23,42,.88);
     --text: #cbd5e1;
-    --heading: #ffffff;
+    --heading: #fff;
     --accent: #38bdf8;
-    --border: #334155;
-    --shadow: 0 8px 25px rgba(0,0,0,.3);
+    --border: rgba(255,255,255,.1);
+    --radius: 15px;
+    --shadow: 0 8px 30px rgba(0,0,0,.4);
 }
 
-/* =========================
+/* ==================================
    3. GLASSMORPHISM
-========================= */
+================================== */
 
 body[data-theme="glass"] {
-    --bg: #667eea;
-    --surface: rgba(255,255,255,.18);
-    --text: #ffffff;
-    --heading: #ffffff;
-    --accent: #ffffff;
-    --border: rgba(255,255,255,.3);
-    --radius: 20px;
+    --surface: rgba(255,255,255,.17);
+    --text: #fff;
+    --heading: #fff;
+    --accent: #a5f3fc;
+    --border: rgba(255,255,255,.35);
+    --radius: 22px;
     --shadow: 0 8px 32px rgba(0,0,0,.15);
-    color: white;
-    background: linear-gradient(135deg,#667eea,#764ba2);
 }
 
 body[data-theme="glass"] section,
 body[data-theme="glass"] .header,
 body[data-theme="glass"] footer {
-    backdrop-filter: blur(15px);
+    backdrop-filter: blur(22px);
 }
 
-/* =========================
+/* ==================================
    4. CYBERPUNK
-========================= */
+================================== */
 
 body[data-theme="cyberpunk"] {
-    --bg: #090014;
-    --surface: #160027;
+    --surface: rgba(22,0,39,.92);
     --text: #e9d5ff;
     --heading: #00ffff;
     --accent: #ff00cc;
-    --border: #6b21a8;
-    --radius: 2px;
-    --shadow: 0 0 15px rgba(255,0,204,.2);
+    --border: #a21caf;
+    --radius: 3px;
+    --shadow: 0 0 18px rgba(255,0,204,.25);
+
     font-family: monospace;
 }
 
-/* =========================
+body[data-theme="cyberpunk"] section {
+    border: 1px solid var(--accent);
+}
+
+/* ==================================
    5. CORPORATE
-========================= */
+================================== */
 
 body[data-theme="corporate"] {
-    --bg: #edf2f7;
-    --surface: #ffffff;
+    --surface: rgba(255,255,255,.94);
     --text: #475569;
     --heading: #12345a;
     --accent: #12345a;
     --border: #d6dee8;
     --radius: 5px;
     --shadow: 0 3px 12px rgba(0,0,0,.06);
-    font-family: Arial, sans-serif;
 }
 
-/* =========================
+/* ==================================
    6. GRADIENT MODERN
-========================= */
+================================== */
 
 body[data-theme="gradient"] {
-    --bg: #e0e7ff;
-    --surface: #ffffff;
+    --surface: rgba(255,255,255,.88);
     --text: #4338ca;
     --heading: #312e81;
     --accent: #7c3aed;
     --border: #ddd6fe;
     --radius: 18px;
-    --shadow: 0 10px 30px rgba(124,58,237,.12);
+    --shadow: 0 10px 30px rgba(124,58,237,.15);
 }
 
 body[data-theme="gradient"] .header {
@@ -249,12 +415,11 @@ body[data-theme="gradient"] .header p {
     color: white;
 }
 
-/* =========================
+/* ==================================
    7. NEUMORPHISM
-========================= */
+================================== */
 
 body[data-theme="neumorphism"] {
-    --bg: #e0e5ec;
     --surface: #e0e5ec;
     --text: #526078;
     --heading: #34415a;
@@ -271,45 +436,42 @@ body[data-theme="neumorphism"] footer {
     border: none;
 }
 
-/* =========================
+/* ==================================
    8. ELEGANT PORTFOLIO
-========================= */
+================================== */
 
 body[data-theme="elegant"] {
-    --bg: #f8f5f0;
-    --surface: #fffdf9;
+    --surface: rgba(255,253,249,.91);
     --text: #5c5148;
     --heading: #372b24;
     --accent: #a67c52;
     --border: #e8ddd0;
     --radius: 3px;
-    --shadow: 0 5px 20px rgba(80,50,20,.07);
+    --shadow: 0 5px 20px rgba(80,50,20,.08);
+
     font-family: Georgia, serif;
 }
 
-/* =========================
+/* ==================================
    9. MATERIAL DESIGN
-========================= */
+================================== */
 
 body[data-theme="material"] {
-    --bg: #f5f5f5;
-    --surface: #ffffff;
+    --surface: rgba(255,255,255,.94);
     --text: #424242;
     --heading: #212121;
     --accent: #009688;
-    --border: #eeeeee;
+    --border: #eee;
     --radius: 4px;
     --shadow: 0 3px 8px rgba(0,0,0,.15);
-    font-family: Roboto, Arial, sans-serif;
 }
 
-/* =========================
+/* ==================================
    10. CREATIVE COLORFUL
-========================= */
+================================== */
 
 body[data-theme="creative"] {
-    --bg: #fff1f2;
-    --surface: #ffffff;
+    --surface: rgba(255,255,255,.93);
     --text: #44403c;
     --heading: #9d174d;
     --accent: #ec4899;
@@ -319,22 +481,22 @@ body[data-theme="creative"] {
 }
 
 body[data-theme="creative"] section:nth-child(even) {
-    background: #fdf2f8;
+    background: rgba(253,242,248,.92);
 }
 
-/* =========================
+/* ==================================
    11. TERMINAL DEVELOPER
-========================= */
+================================== */
 
 body[data-theme="terminal"] {
-    --bg: #050505;
-    --surface: #101810;
+    --surface: rgba(5,20,10,.95);
     --text: #00ff66;
     --heading: #00ff66;
     --accent: #00ff66;
     --border: #14532d;
     --radius: 0px;
     --shadow: none;
+
     font-family: "Courier New", monospace;
 }
 
@@ -342,29 +504,28 @@ body[data-theme="terminal"] section {
     border: 1px solid var(--accent);
 }
 
-/* =========================
+/* ==================================
    12. LUXURY BLACK & GOLD
-========================= */
+================================== */
 
 body[data-theme="luxury"] {
-    --bg: #111111;
-    --surface: #1c1c1c;
+    --surface: rgba(20,20,20,.94);
     --text: #d6d3d1;
     --heading: #facc15;
     --accent: #d4af37;
     --border: #57471e;
     --radius: 4px;
     --shadow: 0 8px 25px rgba(0,0,0,.5);
+
     font-family: Georgia, serif;
 }
 
-/* =========================
+/* ==================================
    13. OCEAN BLUE
-========================= */
+================================== */
 
 body[data-theme="ocean"] {
-    --bg: #e0f2fe;
-    --surface: #ffffff;
+    --surface: rgba(255,255,255,.9);
     --text: #164e63;
     --heading: #075985;
     --accent: #0284c7;
@@ -373,20 +534,18 @@ body[data-theme="ocean"] {
     --shadow: 0 8px 20px rgba(2,132,199,.12);
 }
 
-/* =========================
+/* ==================================
    14. SWISS MINIMALIST
-========================= */
+================================== */
 
 body[data-theme="swiss"] {
-    --bg: #f4f4f4;
-    --surface: #ffffff;
-    --text: #333333;
-    --heading: #111111;
+    --surface: rgba(255,255,255,.94);
+    --text: #333;
+    --heading: #111;
     --accent: #e63946;
-    --border: #dddddd;
+    --border: #ddd;
     --radius: 0px;
     --shadow: none;
-    font-family: Arial, sans-serif;
 }
 
 body[data-theme="swiss"] section {
@@ -394,11 +553,14 @@ body[data-theme="swiss"] section {
     border-top: 3px solid #e63946;
 }
 
-/* MOBILE RESPONSIVENESS */
+/* ==================================
+   RESPONSIVE DESIGN
+================================== */
 
 @media (max-width: 600px) {
-    body {
-        padding: 12px;
+
+    .website {
+        padding: 15px 10px;
     }
 
     .header {
@@ -407,7 +569,11 @@ body[data-theme="swiss"] section {
     }
 
     .header h1 {
-        font-size: 26px;
+        font-size: 25px;
+    }
+
+    .profile {
+        flex-wrap: wrap;
     }
 
     button {
@@ -415,6 +581,14 @@ body[data-theme="swiss"] section {
     }
 
     section {
-        padding: 18px;
+        padding: 20px;
+    }
+
+    section h2 {
+        font-size: 20px;
+    }
+
+    .theme-info {
+        font-size: 12px;
     }
 }

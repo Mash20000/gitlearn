@@ -1,5 +1,8 @@
 
-/* General page styling */
+/* =========================
+   DEFAULT DESIGN
+========================= */
+
 * {
     margin: 0;
     padding: 0;
@@ -7,114 +10,411 @@
 }
 
 body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: #f1f5f9;
-    color: #334155;
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --text: #334155;
+    --heading: #0f172a;
+    --accent: #2563eb;
+    --border: #e2e8f0;
+    --radius: 12px;
+    --shadow: 0 8px 25px rgba(0,0,0,.07);
+
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
     line-height: 1.7;
     padding: 30px 20px;
+    transition: background .4s, color .4s;
 }
 
-/* Main heading */
-body > h1 {
-    text-align: center;
-    color: #ffffff;
-    background: linear-gradient(135deg, #0f172a, #2563eb);
-    padding: 35px 20px 10px;
-    font-size: 36px;
-    border-radius: 12px 12px 0 0;
-    max-width: 900px;
-    margin: 0 auto;
+/* HEADER */
+
+.header {
+    max-width: 950px;
+    margin: auto;
+    background: var(--surface);
+    color: var(--heading);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
 }
 
-body > p {
-    text-align: center;
-    color: #dbeafe;
-    background: #2563eb;
-    padding: 0 20px 30px;
-    max-width: 900px;
-    margin: 0 auto;
+.header h1 {
+    font-size: 32px;
+    color: var(--accent);
 }
 
-/* Main content */
-main {
-    max-width: 900px;
-    margin: 0 auto;
-    background: #ffffff;
-    padding: 35px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+.header p {
+    color: var(--text);
 }
 
-/* Resume sections */
-section {
-    background: #f8fafc;
-    padding: 25px;
-    margin-bottom: 25px;
-    border-left: 5px solid #2563eb;
+/* THEME BUTTON */
+
+button {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 13px 22px;
     border-radius: 8px;
-    transition: 0.3s ease;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.15);
+}
+
+/* THEME INFORMATION */
+
+.theme-info {
+    max-width: 950px;
+    margin: 15px auto;
+    display: flex;
+    justify-content: space-between;
+    color: var(--text);
+    font-size: 13px;
+}
+
+/* MAIN CONTENT */
+
+main {
+    max-width: 950px;
+    margin: auto;
+}
+
+section {
+    background: var(--surface);
+    padding: 25px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--accent);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: .4s;
 }
 
 section:hover {
     transform: translateY(-4px);
-    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.12);
 }
 
-/* Section headings */
 section h2 {
-    color: #1e3a8a;
-    font-size: 23px;
+    color: var(--heading);
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 10px;
     margin-bottom: 15px;
-    border-bottom: 2px solid #dbeafe;
-    padding-bottom: 8px;
 }
 
-/* Lists */
 ul {
     padding-left: 25px;
 }
 
 li {
     margin-bottom: 10px;
-    color: #475569;
 }
 
-/* Contact section */
-#contact p {
-    font-weight: 600;
-    color: #2563eb;
-}
-
-/* Footer */
 footer {
-    max-width: 900px;
-    margin: 0 auto;
-    background: #0f172a;
-    color: #cbd5e1;
+    max-width: 950px;
+    margin: 20px auto;
     text-align: center;
-    padding: 20px;
-    border-radius: 0 0 12px 12px;
-    font-size: 14px;
+    padding: 25px;
+    background: var(--surface);
+    color: var(--text);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
 }
 
-/* Responsive design */
+/* =========================
+   1. MINIMALIST
+========================= */
+
+body[data-theme="minimalist"] {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --text: #555;
+    --heading: #111;
+    --accent: #111;
+    --border: #eeeeee;
+    --radius: 0px;
+    --shadow: none;
+    font-family: Georgia, serif;
+}
+
+body[data-theme="minimalist"] section {
+    border: none;
+    border-bottom: 1px solid var(--border);
+}
+
+body[data-theme="minimalist"] .header {
+    box-shadow: none;
+}
+
+/* =========================
+   2. DARK MODERN
+========================= */
+
+body[data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --text: #cbd5e1;
+    --heading: #ffffff;
+    --accent: #38bdf8;
+    --border: #334155;
+    --shadow: 0 8px 25px rgba(0,0,0,.3);
+}
+
+/* =========================
+   3. GLASSMORPHISM
+========================= */
+
+body[data-theme="glass"] {
+    --bg: #667eea;
+    --surface: rgba(255,255,255,.18);
+    --text: #ffffff;
+    --heading: #ffffff;
+    --accent: #ffffff;
+    --border: rgba(255,255,255,.3);
+    --radius: 20px;
+    --shadow: 0 8px 32px rgba(0,0,0,.15);
+    color: white;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+}
+
+body[data-theme="glass"] section,
+body[data-theme="glass"] .header,
+body[data-theme="glass"] footer {
+    backdrop-filter: blur(15px);
+}
+
+/* =========================
+   4. CYBERPUNK
+========================= */
+
+body[data-theme="cyberpunk"] {
+    --bg: #090014;
+    --surface: #160027;
+    --text: #e9d5ff;
+    --heading: #00ffff;
+    --accent: #ff00cc;
+    --border: #6b21a8;
+    --radius: 2px;
+    --shadow: 0 0 15px rgba(255,0,204,.2);
+    font-family: monospace;
+}
+
+/* =========================
+   5. CORPORATE
+========================= */
+
+body[data-theme="corporate"] {
+    --bg: #edf2f7;
+    --surface: #ffffff;
+    --text: #475569;
+    --heading: #12345a;
+    --accent: #12345a;
+    --border: #d6dee8;
+    --radius: 5px;
+    --shadow: 0 3px 12px rgba(0,0,0,.06);
+    font-family: Arial, sans-serif;
+}
+
+/* =========================
+   6. GRADIENT MODERN
+========================= */
+
+body[data-theme="gradient"] {
+    --bg: #e0e7ff;
+    --surface: #ffffff;
+    --text: #4338ca;
+    --heading: #312e81;
+    --accent: #7c3aed;
+    --border: #ddd6fe;
+    --radius: 18px;
+    --shadow: 0 10px 30px rgba(124,58,237,.12);
+}
+
+body[data-theme="gradient"] .header {
+    background: linear-gradient(120deg,#4f46e5,#9333ea);
+    color: white;
+}
+
+body[data-theme="gradient"] .header h1,
+body[data-theme="gradient"] .header p {
+    color: white;
+}
+
+/* =========================
+   7. NEUMORPHISM
+========================= */
+
+body[data-theme="neumorphism"] {
+    --bg: #e0e5ec;
+    --surface: #e0e5ec;
+    --text: #526078;
+    --heading: #34415a;
+    --accent: #526d9b;
+    --border: transparent;
+    --radius: 20px;
+    --shadow: 8px 8px 16px #bec3ca,
+              -8px -8px 16px #ffffff;
+}
+
+body[data-theme="neumorphism"] section,
+body[data-theme="neumorphism"] .header,
+body[data-theme="neumorphism"] footer {
+    border: none;
+}
+
+/* =========================
+   8. ELEGANT PORTFOLIO
+========================= */
+
+body[data-theme="elegant"] {
+    --bg: #f8f5f0;
+    --surface: #fffdf9;
+    --text: #5c5148;
+    --heading: #372b24;
+    --accent: #a67c52;
+    --border: #e8ddd0;
+    --radius: 3px;
+    --shadow: 0 5px 20px rgba(80,50,20,.07);
+    font-family: Georgia, serif;
+}
+
+/* =========================
+   9. MATERIAL DESIGN
+========================= */
+
+body[data-theme="material"] {
+    --bg: #f5f5f5;
+    --surface: #ffffff;
+    --text: #424242;
+    --heading: #212121;
+    --accent: #009688;
+    --border: #eeeeee;
+    --radius: 4px;
+    --shadow: 0 3px 8px rgba(0,0,0,.15);
+    font-family: Roboto, Arial, sans-serif;
+}
+
+/* =========================
+   10. CREATIVE COLORFUL
+========================= */
+
+body[data-theme="creative"] {
+    --bg: #fff1f2;
+    --surface: #ffffff;
+    --text: #44403c;
+    --heading: #9d174d;
+    --accent: #ec4899;
+    --border: #fbcfe8;
+    --radius: 25px;
+    --shadow: 0 8px 20px rgba(236,72,153,.15);
+}
+
+body[data-theme="creative"] section:nth-child(even) {
+    background: #fdf2f8;
+}
+
+/* =========================
+   11. TERMINAL DEVELOPER
+========================= */
+
+body[data-theme="terminal"] {
+    --bg: #050505;
+    --surface: #101810;
+    --text: #00ff66;
+    --heading: #00ff66;
+    --accent: #00ff66;
+    --border: #14532d;
+    --radius: 0px;
+    --shadow: none;
+    font-family: "Courier New", monospace;
+}
+
+body[data-theme="terminal"] section {
+    border: 1px solid var(--accent);
+}
+
+/* =========================
+   12. LUXURY BLACK & GOLD
+========================= */
+
+body[data-theme="luxury"] {
+    --bg: #111111;
+    --surface: #1c1c1c;
+    --text: #d6d3d1;
+    --heading: #facc15;
+    --accent: #d4af37;
+    --border: #57471e;
+    --radius: 4px;
+    --shadow: 0 8px 25px rgba(0,0,0,.5);
+    font-family: Georgia, serif;
+}
+
+/* =========================
+   13. OCEAN BLUE
+========================= */
+
+body[data-theme="ocean"] {
+    --bg: #e0f2fe;
+    --surface: #ffffff;
+    --text: #164e63;
+    --heading: #075985;
+    --accent: #0284c7;
+    --border: #bae6fd;
+    --radius: 15px;
+    --shadow: 0 8px 20px rgba(2,132,199,.12);
+}
+
+/* =========================
+   14. SWISS MINIMALIST
+========================= */
+
+body[data-theme="swiss"] {
+    --bg: #f4f4f4;
+    --surface: #ffffff;
+    --text: #333333;
+    --heading: #111111;
+    --accent: #e63946;
+    --border: #dddddd;
+    --radius: 0px;
+    --shadow: none;
+    font-family: Arial, sans-serif;
+}
+
+body[data-theme="swiss"] section {
+    border: none;
+    border-top: 3px solid #e63946;
+}
+
+/* MOBILE RESPONSIVENESS */
+
 @media (max-width: 600px) {
     body {
-        padding: 15px 10px;
+        padding: 12px;
     }
 
-    body > h1 {
-        font-size: 27px;
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
     }
 
-    main {
-        padding: 20px;
+    .header h1 {
+        font-size: 26px;
+    }
+
+    button {
+        width: 100%;
     }
 
     section {
         padding: 18px;
-    }
-
-    section h2 {
-        font-size: 20px;
     }
 }

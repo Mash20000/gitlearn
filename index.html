@@ -1,27 +1,64 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>John Mash Resume</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-    <h1>John Mash Resume</h1>
-    <p>Welcome to my resume!</p>
+
+<body data-theme="classic">
+
+    <header class="header">
+        <div class="header-content">
+            <h1>John Mash</h1>
+            <p>Software Engineer | Web Developer</p>
+        </div>
+
+        <button id="themeButton">
+            Change UI Design
+        </button>
+    </header>
+
+    <div class="theme-info">
+        <span id="themeName">Classic Resume</span>
+        <span id="themeCount">Default Design</span>
+    </div>
+
     <main>
+
+        <section id="about">
+            <h2>About Me</h2>
+            <p>
+                Welcome to my professional resume.
+                I am a passionate software engineer
+                and web developer interested in
+                building modern digital solutions.
+            </p>
+        </section>
+
         <section id="experience">
             <h2>Experience</h2>
             <ul>
-                <li>Software Engineer at XYZ Corp (2020 - Present)</li>
-                <li>Web Developer at ABC Inc (2018 - 2020)</li>
+                <li>
+                    Software Engineer at XYZ Corp
+                    (2020 - Present)
+                </li>
+                <li>
+                    Web Developer at ABC Inc
+                    (2018 - 2020)
+                </li>
             </ul>
         </section>
 
         <section id="education">
             <h2>Education</h2>
             <ul>
-                <li>Bachelor of Science in Computer Science, University of Somewhere (2014 - 2018)</li>
+                <li>
+                    Bachelor of Science in Computer Science,
+                    University of Somewhere (2014 - 2018)
+                </li>
             </ul>
         </section>
 
@@ -38,9 +75,14 @@
             <h2>Contact</h2>
             <p>Email: john.mash@example.com</p>
         </section>
+
     </main>
+
     <footer>
-        <p>&copy; 2023 John Mash. All rights reserved.</p>
+        <p>&copy; 2026 John Mash. All rights reserved.</p>
     </footer>
+
+    <script src="script.js"></script>
+
 </body>
 </html>

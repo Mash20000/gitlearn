@@ -1,0 +1,120 @@
+
+/* General page styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f1f5f9;
+    color: #334155;
+    line-height: 1.7;
+    padding: 30px 20px;
+}
+
+/* Main heading */
+body > h1 {
+    text-align: center;
+    color: #ffffff;
+    background: linear-gradient(135deg, #0f172a, #2563eb);
+    padding: 35px 20px 10px;
+    font-size: 36px;
+    border-radius: 12px 12px 0 0;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+body > p {
+    text-align: center;
+    color: #dbeafe;
+    background: #2563eb;
+    padding: 0 20px 30px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Main content */
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 35px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Resume sections */
+section {
+    background: #f8fafc;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-left: 5px solid #2563eb;
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+
+section:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.12);
+}
+
+/* Section headings */
+section h2 {
+    color: #1e3a8a;
+    font-size: 23px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #dbeafe;
+    padding-bottom: 8px;
+}
+
+/* Lists */
+ul {
+    padding-left: 25px;
+}
+
+li {
+    margin-bottom: 10px;
+    color: #475569;
+}
+
+/* Contact section */
+#contact p {
+    font-weight: 600;
+    color: #2563eb;
+}
+
+/* Footer */
+footer {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #0f172a;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 20px;
+    border-radius: 0 0 12px 12px;
+    font-size: 14px;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    body > h1 {
+        font-size: 27px;
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    section h2 {
+        font-size: 20px;
+    }
+}
